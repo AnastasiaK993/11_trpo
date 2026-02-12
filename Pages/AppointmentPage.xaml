@@ -1,0 +1,84 @@
+﻿<Page x:Class="seven.Pages.AppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:seven.Pages"
+      xmlns:converters="clr-namespace:seven.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AppointmentPage">
+    <Page.Resources>
+        <converters:AgeConverter x:Key="AgeConverter"/>
+        <converters:LastAppointmentConverter x:Key="LastAppointmentConverter"/>
+    </Page.Resources>
+    <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="460"/>
+                </Grid.ColumnDefinitions>
+
+
+        
+        
+        
+        
+        <Border Grid.Column="0" >
+            <StackPanel>
+                <Label Content="История"  Foreground="{DynamicResource  TextTitle}" />
+
+                <ListView ItemsSource="{Binding CurrentPatient.AppointmentStories}" Height="420" Width="350">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border >
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Date }" Foreground="{DynamicResource  secondTitle}" />
+                                    <TextBlock Text="{Binding Diagnosis}" Foreground="{DynamicResource  secondTitle}"/>
+                                    <TextBlock Text="{Binding Recomendations}"  Foreground="{DynamicResource  secondTitle}"
+                                             />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" >
+                    <StackPanel>
+
+                <Label Content="Пациент"  Foreground="{DynamicResource  TextTitle}"/>
+                <TextBlock Text="{Binding PatientInfo}" />
+
+
+
+                <Label Content="Возраст" Foreground="{DynamicResource  oneTitle}"/>
+                <TextBlock Text="{Binding CurrentPatient.Birthday,
+                    Converter={StaticResource  AgeConverter}}"/>
+
+                <Label Content="Последний прием" Foreground="{DynamicResource  oneTitle}"/>
+                <TextBlock Text="{Binding CurrentPatient.AppointmentStories,
+                    Converter={StaticResource LastAppointmentConverter}}"/>
+
+
+
+                <Label Content="Диагноз" Foreground="{DynamicResource  oneTitle}"/>
+                        <TextBox x:Name="DiagnosisTextBox" Style="{StaticResource lol}"
+                         AcceptsReturn="True" />
+
+                <Label Content="Рекомендации:" Foreground="{DynamicResource  oneTitle}"/>
+                <TextBox x:Name="RecomTextBox" Style="{StaticResource lol}"
+                         AcceptsReturn="True" />
+
+
+                <Button Content="Сохранить прием"   Style="{DynamicResource as_always}"  Click="SaveAppointment_Click" 
+                            />
+                <Button Content="Изменить информацию"   Style="{DynamicResource as_always}" Click="EditInfo_Click" 
+                          />
+                <Button Content="Назад"   Style="{DynamicResource as_always}" Click="BackButton_Click" 
+/>
+
+            </StackPanel>
+                </Border>
+            
+    </Grid>
+</Page>

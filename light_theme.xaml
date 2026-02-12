@@ -1,0 +1,46 @@
+﻿<ResourceDictionary
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+   
+    <SolidColorBrush x:Key="ButtonHover" Color="#a4400e"/>
+    <SolidColorBrush x:Key="ButtonPressed" Color="#511306"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonBorder" Color="#a4400e"/>
+
+   
+
+    <SolidColorBrush x:Key="ButtonBackground" Color="#33B8B1"/>
+    <!--фон кнопок-->
+    <SolidColorBrush x:Key="WarningButtonBackground" Color="#E65A4F"/>
+    <!--опасные кнопки-->
+    <SolidColorBrush x:Key="PoleBackground" Color="#F0F6F8"/>
+    <!--поле ввода фон-->
+    <SolidColorBrush x:Key="Importent" Color="#3A9AD9"/>
+    <!--Акценты!!-->
+    <SolidColorBrush x:Key="ErrorValidation" Color="#FFE8E8"/>
+    <!--ошибка валидации--> 
+    <SolidColorBrush x:Key="BorderGranica" Color="#3C4D55"/>
+    <!--ГРАНИЦЫ-->
+
+    <SolidColorBrush x:Key="WindowBackground" Color="#F5FAFB"/>
+    <!--окно фон-->
+    <SolidColorBrush x:Key="PageBackground" Color="#FFFFFF"/>
+    <!--страница фон-->
+    <SolidColorBrush x:Key="TextTitle" Color="#2E3B4E"/>
+    <!--Заголовки и подписи-->
+    <SolidColorBrush x:Key="oneTitle" Color="#444B54"/>
+    <!--Основной текст-->
+    <SolidColorBrush x:Key="secondTitle" Color="#6E7A89"/>
+    <!--Вторичный текст / 
+подсказки-->
+
+
+
+
+
+
+
+
+
+
+</ResourceDictionary>

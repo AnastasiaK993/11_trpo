@@ -1,0 +1,149 @@
+﻿<Page x:Class="seven.Pages.EditPatientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:seven.Pages"
+
+      xmlns:validation="clr-namespace:seven.ValidationRules"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="EditPatientPage">
+    
+ 
+    <StackPanel  >
+        <Label Content="Редактировать пациента"  Foreground="{DynamicResource  TextTitle}"/>
+
+
+
+
+        <Label Content="Фамилия" Foreground="{DynamicResource  oneTitle}"/>
+        <TextBox x:Name="FamiliaTextBox" Background="{DynamicResource  PoleBackground}">
+            <TextBox.Text>
+                <Binding Path="CurrentPatient.Familia" 
+                 Mode="TwoWay" 
+                 UpdateSourceTrigger="PropertyChanged" 
+                 NotifyOnValidationError="True">
+                    <Binding.ValidationRules>
+                        <validation:RequiredValidationRule ValidatesOnTargetUpdated="True"/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <ItemsControl ItemsSource="{Binding ElementName=FamiliaTextBox, Path=(Validation.Errors)}">
+       <ItemsControl.ItemTemplate>
+           <DataTemplate>
+               <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+           </DataTemplate>
+       </ItemsControl.ItemTemplate>
+   </ItemsControl>
+
+
+
+
+        <Label Content="Имя" Foreground="{DynamicResource  oneTitle}"/>
+        <TextBox x:Name="NameTextBox" Background="{DynamicResource  PoleBackground}" >
+            <TextBox.Text  >
+                  <Binding Path="CurrentPatient.Name" 
+  Mode="TwoWay" 
+  UpdateSourceTrigger="PropertyChanged" 
+  NotifyOnValidationError="True">
+
+
+
+                        <Binding.ValidationRules>
+                   <validation:RequiredValidationRule ValidatesOnTargetUpdated="True"/>
+               </Binding.ValidationRules>
+           </Binding>
+       </TextBox.Text>
+   </TextBox>
+   <ItemsControl   ItemsSource="{Binding ElementName=NameTextBox, Path=(Validation.Errors)}">
+       <ItemsControl.ItemTemplate>
+           <DataTemplate>
+               <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+           </DataTemplate>
+       </ItemsControl.ItemTemplate>
+   </ItemsControl>
+
+
+
+        <Label Content="Отчество" Foreground="{DynamicResource  oneTitle}"/>
+        <TextBox x:Name="OtchestvoTextBox" Background="{DynamicResource  PoleBackground}">
+            <TextBox.Text >
+                <Binding Path="CurrentPatient.Otchestvo" 
+Mode="TwoWay" 
+UpdateSourceTrigger="PropertyChanged" 
+NotifyOnValidationError="True">
+                    <Binding.ValidationRules>
+                   <validation:RequiredValidationRule ValidatesOnTargetUpdated="True"/>
+               </Binding.ValidationRules>
+           </Binding>
+       </TextBox.Text>
+   </TextBox>
+   <ItemsControl ItemsSource="{Binding ElementName=OtchestvoTextBox, Path=(Validation.Errors)}">
+       <ItemsControl.ItemTemplate>
+           <DataTemplate>
+               <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+           </DataTemplate>
+       </ItemsControl.ItemTemplate>
+   </ItemsControl>
+
+
+
+        <Label Content="Дата рождения" Foreground="{DynamicResource  oneTitle}"/>
+   <DatePicker x:Name="BirthdayDatePicker" />
+
+
+
+        <Label Content="Телефон" Foreground="{DynamicResource  oneTitle}"/>
+        <TextBox x:Name="PhoneTextBox" Background="{DynamicResource  PoleBackground}">
+            <TextBox.Text>
+                <Binding Path="CurrentPatient.PhoneNumber" 
+Mode="TwoWay" 
+UpdateSourceTrigger="PropertyChanged" 
+NotifyOnValidationError="True">
+                    <Binding.ValidationRules>
+                   <validation:PhoneValidationRule ValidatesOnTargetUpdated="True"/>
+               </Binding.ValidationRules>
+           </Binding>
+       </TextBox.Text>
+   </TextBox>
+   <ItemsControl  ItemsSource="{Binding ElementName=PhoneTextBox, Path=(Validation.Errors)}">
+       <ItemsControl.ItemTemplate>
+           <DataTemplate>
+               <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+           </DataTemplate>
+       </ItemsControl.ItemTemplate>
+   </ItemsControl>
+       
+        
+        
+        
+        
+        
+        
+                    <!--<Label Content="Фамилия"/>
+                    <TextBox Text="{Binding CurrentPatient.Familia, Mode=TwoWay}" />
+
+                    <Label Content="Имя"/>
+                    <TextBox Text="{Binding CurrentPatient.Name, Mode=TwoWay}" />
+
+                    <Label Content="Отчество"/>
+                    <TextBox Text="{Binding CurrentPatient.Otchestvo, Mode=TwoWay}" />
+
+                    <Label Content="Дата рождения"/>
+                    <DatePicker x:Name="BirthdayDatePicker" />
+
+                    <Label Content="Телефон:"/>
+                    <TextBox Text="{Binding CurrentPatient.PhoneNumber, Mode=TwoWay}"/>-->
+
+                    <StackPanel  >
+                        <Button Content="Сохранить" Click="SaveButton_Click" 
+                         Style="{DynamicResource as_always}"    />
+                        <Button Content="Назад" Click="BackButton_Click" 
+                    Style="{DynamicResource as_always}"   />
+                    </StackPanel>
+                </StackPanel>
+    
+
+    </Page>
